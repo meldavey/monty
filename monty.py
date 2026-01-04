@@ -18,9 +18,7 @@ correct_switch = 0
 verbose = 0
 
 for i in range(num):
-    doors = np.zeros(3)
     car_door = np.random.randint(0, 3)
-    doors[car_door] = 1 # car is here
     guess = np.random.randint(0, 3)
 
     # if contestant does not switch, see if they were right
@@ -28,16 +26,17 @@ for i in range(num):
         correct_noswitch += 1
 
     # Monty reveals a door that does not have a car
-    # he may have one or two choices
-    num_choices = 0
-    for i in range(3):
-        if i != guess and doors[i] == 0:
-            num_choices += 1
+    # Monty has one or two choices
+    if car_door == guess:
+        num_choices = 2
+    else:
+        num_choices = 1
     reveal = np.random.randint(0, num_choices)
 
+    # awkward code here - Monty has selected a random door, now we need to reveal that door
     pick_count = -1
     for i in range(3):
-        if i != guess and doors[i] == 0: # car not here and contestant did not pick this door
+        if i != car_door and i != guess: # car not here and contestant did not pick this door
             pick_count += 1
             if pick_count == reveal:
                 reveal_door = i
@@ -50,7 +49,7 @@ for i in range(num):
             new_guess = i
             break
 
-    if doors[new_guess] == 1:
+    if car_door == new_guess:
         correct_switch += 1
 
     if verbose > 0:
